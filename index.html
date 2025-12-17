@@ -1,102 +1,367 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Kelas Teknik Industri 25</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0a0f1c;
-            color: #ffffff;
-        }
-        header {
-            background: linear-gradient(135deg, #0d1b2a, #000000);
-            padding: 40px 20px;
-            text-align: center;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 2.5em;
-            color: #ffffff;
-        }
-        header p {
-            margin-top: 10px;
-            color: #cfd8dc;
-        }
-        .container {
-            padding: 40px 20px;
-            max-width: 1100px;
-            margin: auto;
-        }
-        .section-title {
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 2em;
-            color: #e0e0e0;
-        }
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-        .card {
-            background-color: #111827;
-            border: 1px solid #1f2937;
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-        }
-        .card h3 {
-            margin: 10px 0 0;
-            color: #ffffff;
-            font-size: 1.1em;
-        }
-        footer {
-            background-color: #000000;
-            text-align: center;
-            padding: 20px;
-            color: #9ca3af;
-            margin-top: 40px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Kelas Teknik Industri 25</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: #e5e7eb;
+      scroll-behavior: smooth;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(0,0,0,0.95)),
+                  url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b') center/cover no-repeat;
+    }
+
+    header h1 {
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    header span { color: #38bdf8; }
+
+    header p {
+      max-width: 750px;
+      font-size: 1.1rem;
+      color: #cbd5f5;
+      line-height: 1.8;
+    }
+
+    .btn {
+      margin-top: 35px;
+      padding: 15px 34px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: white;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(56,189,248,0.5);
+    }
+
+    /* ================= NAV ================= */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(2,6,23,0.85);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      padding: 14px 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    nav a {
+      color: #cbd5f5;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #38bdf8;
+      left: 0;
+      bottom: -6px;
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after { width: 100%; }
+
+    /* ================= CONTAINER ================= */
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 90px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 55px;
+      color: #94a3b8;
+    }
+
+    /* ================= SEARCH & FILTER ================= */
+    .search-filter {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 45px;
+    }
+
+    .search-box {
+      max-width: 350px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 30px;
+      padding: 10px 18px;
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      padding-left: 10px;
+    }
+
+    select {
+      background: #020617;
+      color: #e5e7eb;
+      border: 1px solid #1e293b;
+      border-radius: 30px;
+      padding: 10px 20px;
+      outline: none;
+    }
+
+    /* ================= CARDS ================= */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: linear-gradient(160deg, #020617, #020617);
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .card h3 {
+      margin: 10px 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+
+    /* ================= STATS ================= */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 80px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 18px;
+      padding: 30px 20px;
+    }
+
+    .stat-box h2 { color: #38bdf8; font-size: 2.5rem; }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #020617;
+      text-align: center;
+      padding: 35px 20px;
+      border-top: 1px solid #1e293b;
+      color: #94a3b8;
+    }
+
+    footer i {
+      margin: 0 12px;
+      cursor: pointer;
+      font-size: 1.3rem;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    footer i:hover { color: #38bdf8; transform: scale(1.2); }
+
+    /* ================= ANIMATION ================= */
+    .fade {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.9s ease;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
 <body>
 
-<header>
-    <h1>Teknik Industri Angkatan 25</h1>
-    <p>Profil Kelas | Elegan • Profesional • Solid</p>
-    <h3><p>Teknik Industri 2025 adalah angkatan yang sangat solid, kami menanamkan solidaritas agar tumbuhnya rasa empati yang besar,memiliki nilai toleran yang bagus dan menjalin hubungan harmonis.</p><h3>
-    
+<nav>
+  <a href="#home">Home</a>
+  <a href="#mahasiswa">Mahasiswa</a>
+  <a href="#stats">Statistik</a>
+  <a href="#footer">Kontak</a>
+</nav>
+
+<header id="home">
+  <h1>Teknik Industri <span>Angkatan 25</span></h1>
+  <p>
+    Teknik Industri 2025 adalah angkatan yang solid, inovatif, dan berintegritas.
+    Kami menjunjung tinggi solidaritas, empati, dan profesionalisme, untuk membangun masa depan yang cerah dan berintegritas.
+  </p>
+  <a href="#mahasiswa" class="btn">Jelajahi Anggota</a>
 </header>
 
-<div class="container">
-    <h2 class="section-title">Profil Mahasiswa</h2>
-    <div class="card-grid">
-        <div class="card"><h3>Dede Akbar Ripaldi</h3><p>NPM: 2517101005<br>Alamat: Kasokandel</p></div>
-        <div class="card"><h3>Ardy Alifiardy</h3><p>NPM: 2517101010<br>Alamat: Talaga</p></div>
-        <div class="card"><h3>Maula Wafa Ibrahim</h3><p>NPM: 2517101011<br>Alamat: Ligung</p></div>
-        <div class="card"><h3>Isan Faturohman</h3><p>NPM: 2517101013<br>Alamat: Cigasong</p></div>
-        <div class="card"><h3>Affsal Pajrin Ferhani Putra</h3><p>NPM: 2517101014<br>Alamat: Sukahaji</p></div>
-        <div class="card"><h3>Novan Tri Mahesa</h3><p>NPM: 2517101012<br>Alamat: Jatitujuh</p></div>
-        <div class="card"><h3>Muhammad El Parizky Dalda</h3><p>NPM: 2517101021<br>Alamat: Jatigede</p></div>
-        <div class="card"><h3>Rafka Ridiotullah</h3><p>NPM: 2517101009<br>Alamat: Kertajati</p></div>
-        <div class="card"><h3>Herry Nur Assyahid</h3><p>NPM: 2517101019<br>Alamat: Indramayu</p></div>
-        <div class="card"><h3>Abu Aqila</h3><p>NPM: 2517101003<br>Alamat: Kasokandel</p></div>
-        <div class="card"><h3>Anggita Serlyn Maharani</h3><p>NPM: 2517101007<br>Alamat: Majalengka</p></div>
-        <div class="card"><h3>Anna Maryanti</h3><p>NPM: 2517101004<br>Alamat: Sumedang</p></div>
+<section class="container fade" id="mahasiswa">
+  <h2 class="section-title">Profil Mahasiswa</h2>
+  <p class="section-subtitle">Cari, filter, dan kenali anggota Teknik Industri 25</p>
+
+  <div class="search-filter">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="search" placeholder="Cari nama mahasiswa...">
     </div>
-</div>
-<h1><p>SALAM UNITY</p><h1></h1>
-<footer>
-    <p>© 2025 Teknik Industri | Angkatan 25</p>
+    <select id="filterDaerah">
+      <option value="">Semua Daerah</option>
+      <option value="Kasokandel">Kasokandel</option>
+      <option value="Indramayu">Indramayu</option>
+      <option value="Sumedang">Sumedang</option>
+      <option value="Kertajati">Kertajati</option>
+      <option value="Jatitujuh">Jatitujuh</option>
+      <option value="Sukahaji">Sukahaji</option>
+      <option value="Jatigede">Jatigede</option>
+    </select>
+  </div>
+
+  <div class="card-grid" id="cardGrid">
+    <div class="card" data-daerah="Kasokandel"><div class="avatar">DA</div><h3>Dede Akbar Ripaldi</h3><p>NPM: 2517101005<br>Kasokandel</p></div>
+    <div class="card" data-daerah="Talaga"><div class="avatar">AA</div><h3>Ardy Alifiardy</h3><p>NPM: 2517101010<br>Talaga</p></div>
+    <div class="card" data-daerah="Ligung"><div class="avatar">MW</div><h3>Maula Wafa Ibrahim</h3><p>NPM: 2517101011<br>Ligung</p></div>
+    <div class="card" data-daerah="Cigasong"><div class="avatar">IF</div><h3>Isan Faturohman</h3><p>NPM: 2517101013<br>Cigasong</p></div>
+    <div class="card" data-daerah="Kertajati"><div class="avatar">RR</div><h3>Rafka Ridiotullah</h3><p>NPM: 2517101009<br>Kertajati</p></div>
+    <div class="card" data-daerah="Jatitujuh"><div class="avatar">AS</div><h3>Anggita Serlyn Maharani</h3><p>NPM: 2517101007<br>Jatitujuh</p></div>
+    <div class="card" data-daerah="Jatitujuh"><div class="avatar">NT</div><h3>Novan Tri Mahesa</h3><p>NPM: 2517101012<br>Jatitujuh</p></div>
+    <div class="card" data-daerah="Kasokandel"><div class="avatar">AA</div><h3>Abu Aqila</h3><p>NPM: 2517101003<br>Kasokandel</p></div>
+    <div class="card" data-daerah="Sukahaji"><div class="avatar">AP</div><h3>Affsal Pajrin Ferhani Putra</h3><p>NPM: 2517101014<br>Sukahaji</p></div>
+    <div class="card" data-daerah="Jatigede"><div class="avatar">ME</div><h3>Muhammad El Parizqy Dalda</h3><p>NPM: 2517101021<br>Jatigede</p></div>
+    <div class="card" data-daerah="Sumedang"><div class="avatar">AM</div><h3>Anna Maryanti</h3><p>NPM: 2517101004<br>sumedang</p></div>
+    <div class="card" data-daerah="Indramayu"><div class="avatar">HN</div><h3>Herry Nur Assyahid</h3><p>NPM: 2517101019<br>Indramayu</p></div>
+    <div class="card" data-daerah="KEBON"><div class="avatar">KNTL</div><h2>EL SUKA GALER</h2><p>BALAD SAPRO<br>KEBON</p></div>
+
+
+
+</section>
+
+<section class="container fade" id="stats">
+  <h2 class="section-title">Statistik Kelas</h2>
+  <div class="stats">
+    <div class="stat-box"><h2>12</h2><p>Total Mahasiswa</p></div>
+    <div class="stat-box"><h2>UNITY</h2><p>Angkatan Solid</p></div>
+    <div class="stat-box"><h2>100%</h2><p>Semangat Bersama</p></div>
+  </div>
+</section>
+
+<footer id="footer">
+  <p>© 2025 Teknik Industri Angkatan 25</p>
+  <div>
+    <i class="fab fa-instagram"></i>
+    <i class="fab fa-github"></i>
+    <i class="fab fa-whatsapp"></i>
+  </div>
 </footer>
+
+<script>
+  // Scroll animation
+  const fades = document.querySelectorAll('.fade');
+  window.addEventListener('scroll', () => {
+    fades.forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 120) {
+        el.classList.add('show');
+      }
+    });
+  });
+
+  // Search & filter
+  const search = document.getElementById('search');
+  const filter = document.getElementById('filterDaerah');
+  const cards = document.querySelectorAll('.card');
+
+  function filterCards() {
+    const text = search.value.toLowerCase();
+    const daerah = filter.value;
+
+    cards.forEach(card => {
+      const matchText = card.innerText.toLowerCase().includes(text);
+      const matchDaerah = !daerah || card.dataset.daerah === daerah;
+      card.style.display = matchText && matchDaerah ? 'block' : 'none';
+    });
+  }
+
+  search.addEventListener('keyup', filterCards);
+  filter.addEventListener('change', filterCards);
+</script>
 
 </body>
 </html>
